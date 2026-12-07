@@ -2,22 +2,11 @@
 
 import type React from "react"
 import { useEffect } from "react"
-import { Inter } from "next/font/google"
 
-// Konfiguracja czcionki z display swap
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap", // Zapobiega blokowaniu renderowania
-  preload: true,
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-})
+// Bez next/font/google – pobieranie z Google Fonts w czasie builda psuło deploy na Vercelu (strona i tak używa fontów systemowych)
 
 export function OptimizedFonts({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    // Prevent layout shifts by setting font-display strategy
-    document.documentElement.classList.add(inter.variable)
-
     // Font loading optimization
     if ("fonts" in document) {
       // Preemptively load and cache important font variants
