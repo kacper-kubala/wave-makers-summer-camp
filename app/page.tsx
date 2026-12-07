@@ -369,6 +369,168 @@ export default function Home() {
 
   // Dane galerii
   const galleryImages = [
+    // Obóz 2026
+    {
+      src: "/images/zdjecia2026/oboz2026-01.jpg",
+      alt: "Wspólne zdjęcie uczestników na pomoście nad jeziorem",
+      description: "Pamiątkowe zdjęcie całej ekipy WaveMakers 2026!",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-02.jpg",
+      alt: "Uczestnicy na deskach SUP i kajakach na jeziorze",
+      description: "Wodne przygody na jeziorze – SUP i kajaki",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-03.jpg",
+      alt: "Bubble football na trawie przy ośrodku",
+      description: "Bubble football – śmiechu co niemiara!",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-04.jpg",
+      alt: "Gry biegowe na łące nad jeziorem",
+      description: "Zabawy ruchowe nad samym jeziorem",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-05.jpg",
+      alt: "Pływanie na deskach SUP",
+      description: "Na deskach SUP pod błękitnym niebem",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-06.jpg",
+      alt: "Rowerki wodne i kajaki na jeziorze",
+      description: "Wyprawa rowerkami wodnymi",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-07.jpg",
+      alt: "Gry planszowe na tarasie ośrodka",
+      description: "Chwila odpoczynku przy grach na tarasie",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-08.jpg",
+      alt: "Uczestnicy z dyplomami przed Hotelem Gołuń",
+      description: "Dyplomy rozdane – brawo dla wszystkich!",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-09.jpg",
+      alt: "Grupa uczestników z dyplomami na pomoście",
+      description: "Ekipa WaveMakers w komplecie",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-10.jpg",
+      alt: "Zajęcia na łące przy jeziorze",
+      description: "Zajęcia na świeżym powietrzu",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-11.jpg",
+      alt: "Gry na piaszczystym boisku przy hotelu",
+      description: "Rozgrywki na boisku przy hotelu",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-12.jpg",
+      alt: "Turniej szachowy w sali",
+      description: "Turniej szachowy – czas na strategię",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-13.jpg",
+      alt: "Bubble football na trawie",
+      description: "Kolorowe kule i mnóstwo zabawy",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-14.jpg",
+      alt: "Gry i zabawy w sali",
+      description: "Wieczorne gry w świetlicy",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-15.jpg",
+      alt: "Strefa wypoczynku z ławkami w lesie",
+      description: "Strefa relaksu w cieniu sosen",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-16.jpg",
+      alt: "Zajęcia ruchowe na boisku",
+      description: "Trening ruchowy na boisku",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-17.jpg",
+      alt: "Łodzie i deski SUP na jeziorze",
+      description: "Wspólne wypłynięcie na jezioro",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-18.jpg",
+      alt: "Wycieczka do skansenu",
+      description: "Wycieczka – poznajemy Kaszuby",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-19.jpg",
+      alt: "Uczestnicy podczas wycieczki",
+      description: "Przerwa w trakcie wycieczki",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-20.jpg",
+      alt: "Grupowe zdjęcie uczestników na trawie",
+      description: "Uśmiechy, które mówią wszystko!",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-21.jpg",
+      alt: "Deski SUP przy brzegu jeziora",
+      description: "Pierwsze kroki na desce SUP",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-22.jpg",
+      alt: "Zajęcia z łucznictwa",
+      description: "Łucznictwo – celność i skupienie",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-23.jpg",
+      alt: "Przystań nad jeziorem przy ośrodku",
+      description: "Przystań nad jeziorem tuż przy hotelu",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-24.jpg",
+      alt: "Uczestnicy z deskami SUP przy plaży",
+      description: "Przygotowania do pływania na SUP",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-25.jpg",
+      alt: "Zajęcia wodne przy plaży",
+      description: "Zabawy w wodzie przy plaży",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-26.jpg",
+      alt: "Odpoczynek na trawie nad jeziorem",
+      description: "Relaks i opalanie nad jeziorem",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-27.jpg",
+      alt: "Gry terenowe w lesie o zachodzie słońca",
+      description: "Wieczorne gry terenowe w lesie",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-28.jpg",
+      alt: "Gry zręcznościowe na polanie",
+      description: "Gry zręcznościowe na polanie",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-29.jpg",
+      alt: "Rozgrzewka na boisku przy hotelu",
+      description: "Rozgrzewka przed zajęciami",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-30.jpg",
+      alt: "Akrobatyka na ścieżce air track",
+      description: "Akrobatyka na air tracku",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-31.jpg",
+      alt: "Uczestnicy z dyplomami na pomoście",
+      description: "Wspólnie świętujemy zakończenie obozu",
+    },
+    {
+      src: "/images/zdjecia2026/oboz2026-32.jpg",
+      alt: "Pamiątkowe zdjęcie grupy na pomoście",
+      description: "Do zobaczenia w kolejnym sezonie!",
+    },
+    // Obóz 2025
     {
       src: "/images/zdjecia2025/20250710_114013.jpg",
       alt: "Uczestnicy obozu podczas porannych zajęć",
@@ -727,7 +889,7 @@ export default function Home() {
           />
 
           <div className="relative h-full w-full">
-            {/* Rolka taneczna w tle – plakat (zdjęcie) wyświetla się do czasu załadowania wideo lub gdy go brak */}
+            {/* Rolka taneczna w tle – plakat wyświetla się do czasu załadowania wideo */}
             <video
               className="absolute inset-0 h-full w-full object-cover"
               autoPlay
@@ -735,7 +897,7 @@ export default function Home() {
               loop
               playsInline
               preload="auto"
-              poster="/images/hero-background.jpg"
+              poster="/videos/hero-poster.jpg"
               aria-hidden="true"
               style={{
                 transform: `scale(${1 + scrollY / 5000}) translateY(${scrollY / 20}px)`,
