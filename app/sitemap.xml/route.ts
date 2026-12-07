@@ -13,6 +13,12 @@ export async function GET() {
    <changefreq>weekly</changefreq>
    <priority>1.0</priority>
  </url>
+ <url>
+   <loc>https://wave-makers.pl/nauka-plywania</loc>
+   <lastmod>${date}</lastmod>
+   <changefreq>monthly</changefreq>
+   <priority>0.8</priority>
+ </url>
 </urlset>`
 
   return new NextResponse(sitemap, {

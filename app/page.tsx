@@ -775,6 +775,12 @@ export default function Home() {
               >
                 Kontakt
               </button>
+              <Link
+                href="/nauka-plywania"
+                className={`font-medium transition-colors ${scrollY > 50 ? "text-blue-700 hover:text-blue-900" : "text-white hover:text-blue-200"}`}
+              >
+                Nauka pływania
+              </Link>
             </nav>
 
             {/* Przycisk menu mobilnego */}
@@ -866,11 +872,18 @@ export default function Home() {
                     scrollToSection(contactRef)
                     setMobileMenuOpen(false)
                   }}
-                  className="font-medium text-blue-700 hover:text-blue-900 py-2"
+                  className="font-medium text-blue-700 hover:text-blue-900 py-2 border-b border-gray-100"
                   aria-label="Przejdź do sekcji Kontakt"
                 >
                   Kontakt
                 </button>
+                <Link
+                  href="/nauka-plywania"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="font-medium text-blue-700 hover:text-blue-900 py-2 text-center"
+                >
+                  Nauka pływania
+                </Link>
               </div>
             </nav>
           )}
