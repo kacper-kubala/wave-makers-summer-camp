@@ -17,9 +17,9 @@ const intro =
   "Oferujemy indywidualne zajęcia nauki i doskonalenia pływania dla dzieci i dorosłych, dostosowane do wieku, umiejętności oraz potrzeb uczestnika."
 
 const facts = [
-  { value: "7 lat", label: "doświadczenia instruktora" },
-  { value: "30 min", label: "trwają jedne zajęcia" },
-  { value: "1–6", label: "osób na zajęciach" },
+  { label: "Doświadczenie", value: "7 lat" },
+  { label: "Czas zajęć", value: "30 min" },
+  { label: "Wielkość grupy", value: "1–6 osób" },
 ]
 
 // Zdjęcia do pasa pod etapami nauki (kolejność = etapy 01–03)
@@ -139,8 +139,8 @@ export default function SwimmingPage() {
               </div>
               {facts.map((f) => (
                 <div key={f.label} className="flex flex-col justify-center border-r border-white/15 px-3 py-5 last:border-r-0 md:p-8">
-                  <p className="text-2xl font-bold tracking-tight md:text-4xl">{f.value}</p>
-                  <p className="mt-1 text-xs leading-snug text-blue-200 md:text-sm">{f.label}</p>
+                  <p className="text-xs leading-snug text-blue-200 md:text-sm">{f.label}</p>
+                  <p className="mt-1 text-xl font-bold tracking-tight sm:text-2xl md:text-4xl">{f.value}</p>
                 </div>
               ))}
             </div>
