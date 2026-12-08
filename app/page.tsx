@@ -725,7 +725,7 @@ export default function Home() {
             </button>
 
             {/* Menu desktopowe */}
-            <nav className="hidden md:flex space-x-6" aria-label="Główna nawigacja">
+            <nav className="hidden lg:flex items-center whitespace-nowrap space-x-4 xl:space-x-6" aria-label="Główna nawigacja">
               <button
                 onClick={() => scrollToSection(missionRef)}
                 className={`font-medium transition-colors ${scrollY > 50 ? "text-blue-700 hover:text-blue-900" : "text-white hover:text-blue-200"}`}
@@ -777,15 +777,16 @@ export default function Home() {
               </button>
               <Link
                 href="/nauka-plywania"
-                className={`font-medium transition-colors ${scrollY > 50 ? "text-blue-700 hover:text-blue-900" : "text-white hover:text-blue-200"}`}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold shadow-sm transition-colors ${scrollY > 50 ? "bg-blue-600 text-white hover:bg-blue-700" : "bg-white text-blue-700 hover:bg-blue-50"}`}
               >
+                <Waves className="h-4 w-4" aria-hidden="true" />
                 Nauka pływania
               </Link>
             </nav>
 
             {/* Przycisk menu mobilnego */}
             <button
-              className="md:hidden p-2 rounded-md"
+              className="lg:hidden p-2 rounded-md"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Zamknij menu" : "Otwórz menu"}
               aria-expanded={mobileMenuOpen}
@@ -803,7 +804,7 @@ export default function Home() {
           {mobileMenuOpen && (
             <nav
               id="mobile-menu"
-              className="md:hidden absolute top-full left-0 w-full z-50 bg-white shadow-lg py-4 px-6 animate-in slide-in-from-top-5"
+              className="lg:hidden absolute top-full left-0 w-full z-50 bg-white shadow-lg py-4 px-6 animate-in slide-in-from-top-5"
               aria-label="Menu mobilne"
             >
               <div className="flex flex-col space-y-4">
@@ -880,8 +881,9 @@ export default function Home() {
                 <Link
                   href="/nauka-plywania"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-medium text-blue-700 hover:text-blue-900 py-2 text-center"
+                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 py-2.5 font-semibold text-white hover:bg-blue-700"
                 >
+                  <Waves className="h-4 w-4" aria-hidden="true" />
                   Nauka pływania
                 </Link>
               </div>
