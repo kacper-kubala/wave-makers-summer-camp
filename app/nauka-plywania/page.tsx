@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, Facebook, Instagram, Mail, Phone } from "lucide-react"
+import { ArrowLeft, Check, Facebook, Instagram, Mail, Phone } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Nauka pływania – WaveMakers Sports Academy",
@@ -15,6 +15,18 @@ export const metadata: Metadata = {
 
 const intro =
   "Oferujemy indywidualne zajęcia nauki i doskonalenia pływania dla dzieci i dorosłych, dostosowane do wieku, umiejętności oraz potrzeb uczestnika."
+
+const facts = [
+  { value: "7 lat", label: "doświadczenia instruktora" },
+  { value: "30 min", label: "trwają jedne zajęcia" },
+  { value: "1–6", label: "osób na zajęciach" },
+]
+
+const photos = [
+  { src: "/images/zdjecia2026/oboz2026-05.jpg", alt: "Uczestnicy na deskach SUP" },
+  { src: "/images/zdjecia2026/oboz2026-25.jpg", alt: "Zajęcia w wodzie przy plaży" },
+  { src: "/images/zdjecia2026/oboz2026-17.jpg", alt: "Wspólne wypłynięcie na jezioro" },
+]
 
 const outro =
   "Niezależnie od tego, czy dopiero zaczynasz swoją przygodę z pływaniem, czy chcesz poprawić swoje umiejętności, zapraszam na zajęcia z WaveMakers!"
@@ -41,7 +53,7 @@ const instructor = {
   image: "/images/instructors/patryk-wachowiec.jpg",
   bio: [
     "Jestem instruktorem pływania z 7-letnim doświadczeniem. Na co dzień pracuję również jako nauczyciel wychowania fizycznego oraz organizator obozów sportowo-rekreacyjnych dla dzieci.",
-    "Podczas zajęć stawiam przede wszystkim na bezpieczeństwo, indywidualne podejście i przyjazną atmosferę.",
+    "Pomagam oswoić się z wodą, zdobyć podstawowe umiejętności pływackie oraz doskonalić technikę i rozwijać pewność siebie w wodzie.",
   ],
   qualifications: [
     "Instruktor pływania, 7 lat doświadczenia",
@@ -90,53 +102,56 @@ export default function SwimmingPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="container grid items-center gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="text-sm font-medium text-blue-700">WaveMakers · Nauka pływania</p>
-            <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl">
-              Nauka i doskonalenie pływania dla dzieci i dorosłych
-            </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">{intro}</p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a
-                href={contact.phoneHref}
-                className="inline-flex items-center gap-2 rounded-md bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                Zadzwoń: {contact.phoneLabel}
-              </a>
-              <a href="#cennik" className="inline-flex items-center gap-1.5 font-medium text-blue-700 hover:underline">
-                Zobacz cennik
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+        <section className="relative">
+          <div className="relative h-[420px] md:h-[560px]">
+            <Image
+              src="/images/zdjecia2026/oboz2026-02.jpg"
+              alt="Uczestnicy zajęć WaveMakers na wodzie"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/30 to-transparent" />
+            <div className="container relative flex h-full items-end px-4 pb-24 md:items-center md:px-6 md:pb-0">
+              <div className="max-w-xl text-white">
+                <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-200">WaveMakers · Nauka pływania</p>
+                <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+                  Nauka i doskonalenie pływania
+                </h1>
+                <p className="mt-5 max-w-md text-lg leading-relaxed text-white/90">Dla dzieci i dorosłych, na każdym poziomie.</p>
+              </div>
             </div>
-
-            <p className="mt-10 text-sm text-slate-500">
-              Zajęcia trwają 30 minut <span className="mx-2 text-slate-300">|</span> od 1 do 6 osób
-              <span className="mx-2 text-slate-300">|</span> od 50 zł za osobę
-            </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-slate-100">
-              <Image
-                src="/images/zdjecia2026/oboz2026-02.jpg"
-                alt="Uczestnicy zajęć WaveMakers na wodzie"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
+          <div className="container relative -mt-16 px-4 md:px-6">
+            <div className="grid grid-cols-3 overflow-hidden rounded-lg bg-blue-700 text-white shadow-xl md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+              <div className="col-span-3 border-b border-white/15 p-6 md:col-span-1 md:border-b-0 md:border-r md:p-8">
+                <p className="leading-relaxed text-blue-50">{intro}</p>
+                <a
+                  href={contact.phoneHref}
+                  className="mt-5 inline-flex items-center gap-2 rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-blue-800 hover:bg-blue-50"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Zadzwoń: {contact.phoneLabel}
+                </a>
+              </div>
+              {facts.map((f) => (
+                <div key={f.label} className="flex flex-col justify-center border-r border-white/15 px-3 py-5 last:border-r-0 md:p-8">
+                  <p className="text-2xl font-bold tracking-tight md:text-4xl">{f.value}</p>
+                  <p className="mt-1 text-xs leading-snug text-blue-200 md:text-sm">{f.label}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* Zajęcia */}
-        <section id="zajecia" className="scroll-mt-20 border-t border-slate-200">
-          <div className="container grid gap-10 px-4 py-16 md:px-6 md:py-20 lg:grid-cols-12">
+        <section id="zajecia" className="scroll-mt-20">
+          <div className="container grid gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h2 className="text-3xl font-bold tracking-tight text-slate-900">Jak wyglądają zajęcia</h2>
+              <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-700">Zajęcia</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Jak wyglądają zajęcia</h2>
               <p className="mt-4 leading-relaxed text-slate-600">
                 Każde zajęcia dopasowuję do wieku, umiejętności i potrzeb uczestnika. Pracujemy indywidualnie albo w
                 małej grupie, maksymalnie do 6 osób.
@@ -145,23 +160,36 @@ export default function SwimmingPage() {
 
             <ol className="lg:col-span-7 lg:col-start-6">
               {stages.map((s, i) => (
-                <li key={s.title} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-slate-200 py-6 first:border-t-0 first:pt-0">
-                  <span className="text-sm font-semibold tabular-nums text-blue-700">{String(i + 1).padStart(2, "0")}</span>
+                <li key={s.title} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-slate-200 py-7 first:border-t-0 first:pt-0">
+                  <span className="text-5xl font-bold leading-none tabular-nums text-blue-200">{String(i + 1).padStart(2, "0")}</span>
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-900">{s.title}</h3>
+                    <h3 className="text-xl font-semibold text-slate-900">{s.title}</h3>
                     <p className="mt-1 leading-relaxed text-slate-600">{s.text}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
+
+          <div className="container grid grid-cols-2 gap-3 px-4 pb-16 md:grid-cols-3 md:gap-4 md:px-6 md:pb-24">
+            {photos.map((ph, i) => (
+              <div
+                key={ph.src}
+                className={`relative overflow-hidden rounded-lg bg-slate-100 ${i === 0 ? "col-span-2 aspect-[16/9] md:col-span-1 md:aspect-[4/5]" : "aspect-[4/5]"}`}
+              >
+                <Image src={ph.src} alt={ph.alt} fill className="object-cover" sizes="(max-width: 768px) 50vw, 33vw" />
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Instruktor */}
         <section id="instruktor" className="scroll-mt-20 bg-slate-50">
-          <div className="container grid items-start gap-10 px-4 py-16 md:px-6 md:py-20 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <div className="relative aspect-[4/5] max-w-sm overflow-hidden rounded-lg bg-blue-50">
+          <div className="container grid items-center gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto max-w-sm lg:mx-0">
+              <div className="absolute -bottom-4 -right-4 h-full w-full rounded-lg bg-blue-700" aria-hidden="true" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-blue-50">
                 <Image
                   src={instructor.image}
                   alt={instructor.name}
@@ -170,21 +198,26 @@ export default function SwimmingPage() {
                   sizes="(max-width: 1024px) 100vw, 33vw"
                 />
               </div>
+              </div>
             </div>
 
-            <div className="lg:col-span-7 lg:col-start-6">
-              <p className="text-sm font-medium text-blue-700">Instruktor</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{instructor.name}</h2>
-              <div className="mt-6 space-y-4 text-lg leading-relaxed text-slate-700">
+            <div className="lg:col-span-7">
+              <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-700">Instruktor</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{instructor.name}</h2>
+              <blockquote className="mt-6 text-2xl font-medium leading-snug text-blue-800 sm:text-[1.7rem]">
+                „Stawiam przede wszystkim na bezpieczeństwo, indywidualne podejście i przyjazną atmosferę.”
+              </blockquote>
+              <div className="mt-6 space-y-4 leading-relaxed text-slate-700">
                 {instructor.bio.map((t) => (
                   <p key={t}>{t}</p>
                 ))}
               </div>
 
               <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-slate-500">Kwalifikacje</h3>
-              <ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200">
+              <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
                 {instructor.qualifications.map((q) => (
-                  <li key={q} className="py-3 text-slate-700">
+                  <li key={q} className="flex gap-3 border-t border-slate-200 py-3 text-slate-700">
+                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-700" aria-hidden="true" />
                     {q}
                   </li>
                 ))}
@@ -195,15 +228,20 @@ export default function SwimmingPage() {
 
         {/* Cennik */}
         <section id="cennik" className="scroll-mt-20">
-          <div className="container grid gap-10 px-4 py-16 md:px-6 md:py-20 lg:grid-cols-12">
+          <div className="container grid gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h2 className="text-3xl font-bold tracking-tight text-slate-900">Cennik</h2>
+              <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-700">Cennik</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Ile kosztują zajęcia</h2>
               <p className="mt-4 leading-relaxed text-slate-600">
                 Ceny dotyczą jednych zajęć trwających 30 minut. Im więcej osób na zajęciach, tym niższa cena za osobę.
+              </p>
+              <p className="mt-8 text-slate-500">
+                już od <span className="block text-6xl font-bold tracking-tight text-blue-700">50 zł</span> za osobę
               </p>
             </div>
 
             <div className="lg:col-span-7 lg:col-start-6">
+              <div className="rounded-lg border border-slate-200 p-5 shadow-sm sm:p-8">
               <table className="w-full text-left">
                 <caption className="sr-only">Cennik zajęć nauki pływania</caption>
                 <thead>
@@ -215,7 +253,7 @@ export default function SwimmingPage() {
                 </thead>
                 <tbody>
                   {prices.map((p) => (
-                    <tr key={p.name} className="border-b border-slate-200">
+                    <tr key={p.name} className="border-b border-slate-200 last:border-b-0">
                       <th scope="row" className="py-5 text-lg font-semibold text-slate-900">{p.name}</th>
                       <td className="py-5 text-slate-600">{p.people}</td>
                       <td className="py-5 text-right">
@@ -226,9 +264,10 @@ export default function SwimmingPage() {
                   ))}
                 </tbody>
               </table>
+              </div>
 
               <p className="mt-6 border-l-2 border-blue-700 pl-4 text-slate-700">
-                Cena obejmuje zajęcia z instruktorem. Wejście na basen uczestnik opłaca we własnym zakresie.
+                Cena obejmuje zajęcia z instruktorem. <strong>Wejście na basen uczestnik opłaca we własnym zakresie.</strong>
               </p>
             </div>
           </div>
@@ -236,9 +275,10 @@ export default function SwimmingPage() {
 
         {/* Zapisy */}
         <section id="zapisy" className="scroll-mt-20 bg-blue-800 text-white">
-          <div className="container grid gap-10 px-4 py-16 md:px-6 md:py-20 lg:grid-cols-12">
+          <div className="container grid gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="text-3xl font-bold tracking-tight">Zapisy</h2>
+              <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-200">Zapisy</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Umów pierwsze zajęcia</h2>
               <p className="mt-4 max-w-md leading-relaxed text-blue-100">{outro}</p>
               <p className="mt-4 max-w-md leading-relaxed text-blue-100">
                 Zadzwoń albo napisz, a ustalimy termin i formę zajęć.
