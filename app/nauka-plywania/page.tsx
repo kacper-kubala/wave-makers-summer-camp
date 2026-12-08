@@ -22,13 +22,11 @@ const facts = [
   { value: "1–6", label: "osób na zajęciach" },
 ]
 
-// Zdjęcia stockowe (Pexels License / Unsplash License – darmowe do użytku komercyjnego):
-// hero: pexels.com/photo/31522680, nauka-w-torze: pexels.com/photo/12918910,
-// dzieci-z-deskami: unsplash.com/photos/1AZzPJWhyMQ, kraul-w-torze: unsplash.com/photos/ZbbhkQ0M2AM
+// Zdjęcia do pasa pod etapami nauki (kolejność = etapy 01–03)
 const photos = [
-  { src: "/images/nauka-plywania/dzieci-z-deskami.jpg", alt: "Dzieci ćwiczą pływanie z deskami na basenie" },
-  { src: "/images/nauka-plywania/nauka-w-torze.jpg", alt: "Instruktorka prowadzi naukę pływania dziecka w torze" },
-  { src: "/images/nauka-plywania/kraul-w-torze.jpg", alt: "Pływak płynie kraulem w torze basenu" },
+  { src: "/images/nauka-plywania/oswojenie-z-woda.jpg", alt: "Uśmiechnięta dziewczynka w basenie", position: "object-center" },
+  { src: "/images/nauka-plywania/podstawy-plywania.jpg", alt: "Chłopiec w okularkach pływa w basenie", position: "object-center" },
+  { src: "/images/nauka-plywania/technika-w-torze.jpg", alt: "Dorosły pływak w czepku płynie w torze basenu", position: "object-[40%_center]" },
 ]
 
 const outro =
@@ -108,12 +106,12 @@ export default function SwimmingPage() {
         <section className="relative">
           <div className="relative h-[420px] md:h-[560px]">
             <Image
-              src="/images/nauka-plywania/hero-instruktor-z-dzieckiem.jpg"
-              alt="Instruktorka uczy dziecko pływać na basenie"
+              src="/images/nauka-plywania/hero-nauka-z-instruktorem.jpg"
+              alt="Dziewczynka w okularkach uczy się pływać, trzymana za ręce przez instruktora"
               fill
               priority
               sizes="100vw"
-              className="object-cover object-[center_32%]"
+              className="object-cover object-[25%_35%] md:object-[center_40%]"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/30 to-transparent" />
             <div className="container relative flex h-full items-end px-4 pb-24 md:items-center md:px-6 md:pb-0">
@@ -180,7 +178,7 @@ export default function SwimmingPage() {
                 key={ph.src}
                 className={`relative overflow-hidden rounded-lg bg-slate-100 ${i === 0 ? "col-span-2 aspect-[16/9] md:col-span-1 md:aspect-[4/5]" : "aspect-[4/5]"}`}
               >
-                <Image src={ph.src} alt={ph.alt} fill className="object-cover" sizes="(max-width: 768px) 50vw, 33vw" />
+                <Image src={ph.src} alt={ph.alt} fill className={`object-cover ${ph.position}`} sizes="(max-width: 768px) 50vw, 33vw" />
               </div>
             ))}
           </div>
