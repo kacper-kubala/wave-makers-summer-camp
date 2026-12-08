@@ -4,13 +4,11 @@ import Link from "next/link"
 import {
   ArrowLeft,
   Award,
-  CalendarDays,
   Check,
   Clock,
   Facebook,
   Instagram,
   Mail,
-  MapPin,
   Phone,
   ShieldCheck,
   Users,
@@ -24,79 +22,61 @@ export const metadata: Metadata = {
 }
 
 /* ------------------------------------------------------------------
- * DANE PODSTRONY – wszystko, co trzeba uzupełnić, jest tutaj.
- * Pola oznaczone „DO UZUPEŁNIENIA” czekają na informacje od Patryka.
+ * DANE PODSTRONY (treści od Patryka) – tu zmienia się opisy i ceny.
  * ------------------------------------------------------------------ */
 
-const DO_UZUPELNIENIA = "[do uzupełnienia]"
+const intro = [
+  "Oferujemy indywidualne zajęcia nauki i doskonalenia pływania dla dzieci i dorosłych, dostosowane do wieku, umiejętności oraz potrzeb uczestnika.",
+  "Niezależnie od tego, czy dopiero zaczynasz swoją przygodę z pływaniem, czy chcesz poprawić swoje umiejętności – zapraszam na zajęcia z WaveMakers!",
+]
 
-const classTypes = [
+const focusAreas = [
   {
-    title: "Nauka pływania od podstaw",
-    text: "Oswojenie z wodą, oddychanie, poślizgi i pierwsze samodzielne metry. Zajęcia dla osób, które dopiero zaczynają przygodę z pływaniem.",
+    title: "Oswojenie z wodą",
+    text: "Spokojnie i bez stresu – budujemy zaufanie do wody, od pierwszych zanurzeń po swobodne unoszenie się na powierzchni.",
   },
   {
-    title: "Doskonalenie techniki",
-    text: "Praca nad techniką kraula, stylu grzbietowego, klasycznego i motylkowego, nawroty oraz starty. Dla osób, które już pływają i chcą robić to lepiej.",
+    title: "Podstawy pływania",
+    text: "Oddychanie, praca nóg i rąk, pierwsze samodzielne metry. Solidne fundamenty, na których można budować dalej.",
   },
   {
-    title: "Zajęcia indywidualne",
-    text: "Trening jeden na jeden, dopasowany do tempa i celów uczestnika – od przełamania lęku przed wodą po przygotowanie do zawodów.",
+    title: "Technika i pewność siebie",
+    text: "Doskonalenie techniki pływania i rozwijanie pewności siebie w wodzie – dla dzieci i dorosłych, którzy już pływają.",
   },
 ]
 
-// DO UZUPEŁNIENIA: przedziały wiekowe i opisy grup
-const ageGroups = [
-  { name: "Maluchy", age: DO_UZUPELNIENIA, text: "Zabawy w wodzie i oswajanie z basenem w małych grupach." },
-  { name: "Dzieci", age: DO_UZUPELNIENIA, text: "Nauka pływania i podstawy wszystkich stylów." },
-  { name: "Młodzież i dorośli", age: DO_UZUPELNIENIA, text: "Doskonalenie techniki i poprawa wydolności." },
+const audiences = [
+  { name: "Dzieci", text: "Zajęcia dopasowane do wieku i etapu rozwoju – nauka przez zabawę, w przyjaznej atmosferze." },
+  { name: "Dorośli", text: "Nigdy nie jest za późno – nauka od podstaw albo praca nad techniką we własnym tempie." },
 ]
 
 const instructor = {
   name: "Patryk Wachowiec",
-  role: "Instruktor pływania, ratownik wodny",
+  role: "Instruktor pływania z 7-letnim doświadczeniem",
   image: "/images/instructors/patryk-wachowiec.jpg",
-  bio: "Absolwent Akademii Wychowania Fizycznego w Warszawie, nauczyciel wychowania fizycznego i instruktor z wieloletnim doświadczeniem w pracy z dziećmi i młodzieżą. Na zajęciach stawia na bezpieczeństwo, cierpliwość i dobrą atmosferę – tak, żeby każdy uczestnik czuł się w wodzie pewnie.",
+  bio: [
+    "Jestem instruktorem pływania z 7-letnim doświadczeniem. Na co dzień pracuję również jako nauczyciel wychowania fizycznego oraz organizator obozów sportowo-rekreacyjnych dla dzieci.",
+    "Podczas zajęć stawiam przede wszystkim na bezpieczeństwo, indywidualne podejście i przyjazną atmosferę. Pomagam oswoić się z wodą, zdobyć podstawowe umiejętności pływackie oraz doskonalić technikę i rozwijać pewność siebie w wodzie.",
+  ],
   qualifications: [
-    "Instruktor pływania",
+    "Instruktor pływania – 7 lat doświadczenia",
     "Certyfikowany ratownik wodny",
     "Nauczyciel wychowania fizycznego (AWF Warszawa)",
-    "Instruktor windsurfingu",
-    "Trener personalny",
+    "Organizator obozów sportowo-rekreacyjnych WaveMakers",
   ],
 }
 
-// DO UZUPEŁNIENIA: miejsce i organizacja zajęć
 const organization = [
-  { icon: MapPin, label: "Miejsce", value: DO_UZUPELNIENIA },
-  { icon: CalendarDays, label: "Dni zajęć", value: DO_UZUPELNIENIA },
-  { icon: Clock, label: "Czas zajęć", value: DO_UZUPELNIENIA },
-  { icon: Users, label: "Liczebność grup", value: DO_UZUPELNIENIA },
+  { icon: Clock, label: "Czas trwania zajęć", value: "30 minut" },
+  { icon: Users, label: "Forma zajęć", value: "Indywidualnie lub w grupie do 6 osób" },
+  { icon: Waves, label: "Wejście na basen", value: "Opłacane przez uczestnika we własnym zakresie" },
 ]
 
-// DO UZUPEŁNIENIA: nazwy pakietów, ceny i zawartość
 const packages = [
-  {
-    name: "Pojedyncze zajęcia",
-    price: DO_UZUPELNIENIA,
-    unit: "za zajęcia",
-    features: ["Zajęcia w grupie", "Dobre na start"],
-    highlighted: false,
-  },
-  {
-    name: "Pakiet miesięczny",
-    price: DO_UZUPELNIENIA,
-    unit: "za miesiąc",
-    features: ["Stały termin w tygodniu", "Regularne postępy", "Najczęściej wybierany"],
-    highlighted: true,
-  },
-  {
-    name: "Zajęcia indywidualne",
-    price: DO_UZUPELNIENIA,
-    unit: "za zajęcia",
-    features: ["Trening 1 na 1", "Plan dopasowany do uczestnika"],
-    highlighted: false,
-  },
+  { name: "Indywidualne", people: "1 osoba", price: "100 zł", unit: "za zajęcia", highlighted: false },
+  { name: "Duet", people: "2 osoby", price: "70 zł", unit: "za osobę", highlighted: false },
+  { name: "Trójka", people: "3 osoby", price: "60 zł", unit: "za osobę", highlighted: false },
+  { name: "Grupa", people: "4–6 osób", price: "50 zł", unit: "za osobę", highlighted: false },
 ]
 
 const contact = {
@@ -161,8 +141,8 @@ export default function SwimmingPage() {
               </span>
               <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Nauka i doskonalenie pływania</h1>
               <p className="mt-4 text-lg text-blue-100">
-                Bezpieczne zajęcia na basenie dla dzieci, młodzieży i dorosłych – od pierwszego kontaktu z wodą po
-                szlifowanie techniki.
+                Indywidualne zajęcia dla dzieci i dorosłych – od oswojenia z wodą po doskonalenie techniki. Bezpiecznie,
+                w przyjaznej atmosferze.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -185,13 +165,14 @@ export default function SwimmingPage() {
         {/* Oferta */}
         <section id="oferta" className="scroll-mt-20 py-16 md:py-20">
           <div className="container px-4 md:px-6">
-            <SectionHeading
-              eyebrow="Oferta"
-              title="Rodzaje zajęć"
-              text="Program dobieramy do wieku i umiejętności uczestnika. Każde zajęcia prowadzone są pod okiem instruktora z uprawnieniami ratownika."
-            />
+            <SectionHeading eyebrow="Oferta" title="Nauka i doskonalenie pływania" />
+            <div className="mx-auto -mt-4 mb-10 max-w-2xl space-y-3 text-center text-gray-700">
+              {intro.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </div>
             <div className="grid gap-6 md:grid-cols-3">
-              {classTypes.map((c) => (
+              {focusAreas.map((c) => (
                 <div key={c.title} className="rounded-xl border border-blue-100 bg-blue-50/50 p-6">
                   <div className="mb-4 inline-flex rounded-full bg-blue-600 p-2.5">
                     <Waves className="h-5 w-5 text-white" aria-hidden="true" />
@@ -204,15 +185,18 @@ export default function SwimmingPage() {
           </div>
         </section>
 
-        {/* Grupy wiekowe */}
+        {/* Dla kogo */}
         <section className="bg-blue-50 py-16 md:py-20">
           <div className="container px-4 md:px-6">
-            <SectionHeading eyebrow="Dla kogo" title="Grupy wiekowe" />
-            <div className="grid gap-6 md:grid-cols-3">
-              {ageGroups.map((g) => (
+            <SectionHeading
+              eyebrow="Dla kogo"
+              title="Dla dzieci i dorosłych"
+              text="Program zajęć dopasowujemy do wieku, umiejętności i potrzeb uczestnika."
+            />
+            <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+              {audiences.map((g) => (
                 <div key={g.name} className="rounded-xl bg-white p-6 shadow-sm">
-                  <p className="text-sm font-semibold text-blue-600">{g.age}</p>
-                  <h3 className="mt-1 text-xl font-bold text-blue-900">{g.name}</h3>
+                  <h3 className="text-xl font-bold text-blue-900">{g.name}</h3>
                   <p className="mt-2 text-sm text-gray-600">{g.text}</p>
                 </div>
               ))}
@@ -237,7 +221,11 @@ export default function SwimmingPage() {
               <div className="p-6 md:col-span-3 md:p-8">
                 <h3 className="text-2xl font-bold text-blue-900">{instructor.name}</h3>
                 <p className="text-blue-600">{instructor.role}</p>
-                <p className="mt-4 text-sm leading-relaxed text-gray-700">{instructor.bio}</p>
+                <div className="mt-4 space-y-3 text-sm leading-relaxed text-gray-700">
+                  {instructor.bio.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                </div>
                 <h4 className="mt-6 flex items-center gap-2 font-semibold text-blue-900">
                   <Award className="h-4 w-4 text-blue-600" aria-hidden="true" />
                   Kwalifikacje
@@ -258,8 +246,8 @@ export default function SwimmingPage() {
         {/* Miejsce i organizacja */}
         <section className="bg-blue-50 py-16 md:py-20">
           <div className="container px-4 md:px-6">
-            <SectionHeading eyebrow="Organizacja" title="Gdzie i kiedy" />
-            <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
+            <SectionHeading eyebrow="Organizacja" title="Jak wyglądają zajęcia" />
+            <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
               {organization.map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex items-center gap-4 rounded-xl bg-white p-5 shadow-sm">
                   <div className="rounded-full bg-blue-100 p-3">
@@ -272,7 +260,7 @@ export default function SwimmingPage() {
                 </div>
               ))}
             </div>
-            <p className="mx-auto mt-6 flex max-w-4xl items-center justify-center gap-2 text-center text-sm text-gray-600">
+            <p className="mx-auto mt-6 flex max-w-5xl items-center justify-center gap-2 text-center text-sm text-gray-600">
               <ShieldCheck className="h-4 w-4 text-blue-600" aria-hidden="true" />
               Zajęcia prowadzi instruktor z uprawnieniami ratownika wodnego.
             </p>
@@ -282,39 +270,26 @@ export default function SwimmingPage() {
         {/* Cennik */}
         <section id="cennik" className="scroll-mt-20 py-16 md:py-20">
           <div className="container px-4 md:px-6">
-            <SectionHeading eyebrow="Cennik" title="Pakiety zajęć" />
-            <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+            <SectionHeading eyebrow="Cennik" title="Cennik zajęć" text="Ceny za jedne zajęcia trwające 30 minut." />
+            <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {packages.map((p) => (
-                <div
-                  key={p.name}
-                  className={`flex flex-col rounded-xl border p-6 ${
-                    p.highlighted ? "border-blue-600 shadow-lg ring-1 ring-blue-600" : "border-blue-100 shadow-sm"
-                  }`}
-                >
+                <div key={p.name} className="flex flex-col rounded-xl border border-blue-100 p-6 text-center shadow-sm">
                   <h3 className="text-lg font-bold text-blue-900">{p.name}</h3>
-                  <p className="mt-3 text-3xl font-bold text-blue-700">{p.price}</p>
+                  <p className="text-sm text-gray-500">{p.people}</p>
+                  <p className="mt-4 text-4xl font-bold text-blue-700">{p.price}</p>
                   <p className="text-sm text-gray-500">{p.unit}</p>
-                  <ul className="mt-5 flex-1 space-y-2">
-                    {p.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-gray-700">
-                        <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-600" aria-hidden="true" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
                   <a
                     href="#kontakt"
-                    className={`mt-6 inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold transition-colors ${
-                      p.highlighted
-                        ? "bg-blue-600 text-white hover:bg-blue-700"
-                        : "border border-blue-600 text-blue-700 hover:bg-blue-50"
-                    }`}
+                    className="mt-6 inline-flex items-center justify-center rounded-md border border-blue-600 px-4 py-2.5 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50"
                   >
                     Zapisz się
                   </a>
                 </div>
               ))}
             </div>
+            <p className="mx-auto mt-6 max-w-5xl text-center text-sm text-gray-500">
+              * Cena obejmuje zajęcia z instruktorem. Wejście na basen uczestnik opłaca we własnym zakresie.
+            </p>
           </div>
         </section>
 
@@ -324,8 +299,7 @@ export default function SwimmingPage() {
             <div className="mx-auto max-w-2xl text-center">
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Kontakt i zapisy</h2>
               <p className="mt-3 text-blue-100">
-                Zadzwoń lub napisz – pomożemy dobrać grupę i termin, a na pierwszych zajęciach ocenimy poziom
-                umiejętności.
+                Zadzwoń lub napisz – ustalimy termin i formę zajęć dopasowaną do Ciebie lub Twojego dziecka.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <a
