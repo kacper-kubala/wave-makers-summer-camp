@@ -22,10 +22,13 @@ const facts = [
   { value: "1–6", label: "osób na zajęciach" },
 ]
 
+// Zdjęcia stockowe (Pexels License / Unsplash License – darmowe do użytku komercyjnego):
+// hero: pexels.com/photo/31522680, nauka-w-torze: pexels.com/photo/12918910,
+// dzieci-z-deskami: unsplash.com/photos/1AZzPJWhyMQ, kraul-w-torze: unsplash.com/photos/ZbbhkQ0M2AM
 const photos = [
-  { src: "/images/zdjecia2026/oboz2026-05.jpg", alt: "Uczestnicy na deskach SUP" },
-  { src: "/images/zdjecia2026/oboz2026-25.jpg", alt: "Zajęcia w wodzie przy plaży" },
-  { src: "/images/zdjecia2026/oboz2026-17.jpg", alt: "Wspólne wypłynięcie na jezioro" },
+  { src: "/images/nauka-plywania/dzieci-z-deskami.jpg", alt: "Dzieci ćwiczą pływanie z deskami na basenie" },
+  { src: "/images/nauka-plywania/nauka-w-torze.jpg", alt: "Instruktorka prowadzi naukę pływania dziecka w torze" },
+  { src: "/images/nauka-plywania/kraul-w-torze.jpg", alt: "Pływak płynie kraulem w torze basenu" },
 ]
 
 const outro =
@@ -105,12 +108,12 @@ export default function SwimmingPage() {
         <section className="relative">
           <div className="relative h-[420px] md:h-[560px]">
             <Image
-              src="/images/zdjecia2026/oboz2026-02.jpg"
-              alt="Uczestnicy zajęć WaveMakers na wodzie"
+              src="/images/nauka-plywania/hero-instruktor-z-dzieckiem.jpg"
+              alt="Instruktorka uczy dziecko pływać na basenie"
               fill
               priority
               sizes="100vw"
-              className="object-cover"
+              className="object-cover object-[center_32%]"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/30 to-transparent" />
             <div className="container relative flex h-full items-end px-4 pb-24 md:items-center md:px-6 md:pb-0">
