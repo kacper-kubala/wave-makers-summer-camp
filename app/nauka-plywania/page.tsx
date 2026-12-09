@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, Check, Facebook, Instagram, Mail, Phone } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, Check, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Nauka pływania – WaveMakers Sports Academy",
@@ -71,6 +71,17 @@ const prices = [
   { name: "Grupa", people: "4–6 osób", price: "50 zł", perPerson: true },
 ]
 
+const location = {
+  name: "Basen Kawęczyńska",
+  venue: "Praski Kompleks Sportu i Rekreacji (PKSiR)",
+  street: "ul. Kawęczyńska",
+  city: "Warszawa, Praga-Północ",
+  website: "https://pksir.pl",
+  mapsHref:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("Praski Kompleks Sportu i Rekreacji, Kawęczyńska, Warszawa"),
+}
+
 const contact = {
   phoneLabel: "602 323 099",
   phoneHref: "tel:+48602323099",
@@ -121,6 +132,10 @@ export default function SwimmingPage() {
                   Nauka i doskonalenie pływania
                 </h1>
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-white/90">Dla dzieci i dorosłych, na każdym poziomie.</p>
+                <p className="mt-3 inline-flex items-center gap-2 text-sm text-white/80">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  {location.name} · Warszawa, Praga
+                </p>
               </div>
             </div>
           </div>
@@ -270,6 +285,54 @@ export default function SwimmingPage() {
               <p className="mt-6 border-l-2 border-blue-700 pl-4 text-slate-700">
                 Cena obejmuje zajęcia z instruktorem. <strong>Wejście na basen uczestnik opłaca we własnym zakresie.</strong>
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Basen */}
+        <section id="basen" className="scroll-mt-20 bg-slate-50">
+          <div className="container grid items-center gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-700">Gdzie</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Gdzie odbywają się zajęcia</h2>
+              <p className="mt-4 leading-relaxed text-slate-600">
+                Zajęcia prowadzę na krytej pływalni w Praskim Kompleksie Sportu i Rekreacji na warszawskiej Pradze.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 lg:col-start-7">
+              <div className="flex gap-5 rounded-lg border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-blue-700 text-white">
+                  <MapPin className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-2xl font-bold text-slate-900">{location.name}</p>
+                  <p className="mt-1 text-slate-600">{location.venue}</p>
+                  <p className="text-slate-600">
+                    {location.street}, {location.city}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+                    <a
+                      href={location.mapsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-blue-700 hover:underline"
+                    >
+                      Pokaż na mapie
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={location.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-blue-700 hover:underline"
+                    >
+                      pksir.pl
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
